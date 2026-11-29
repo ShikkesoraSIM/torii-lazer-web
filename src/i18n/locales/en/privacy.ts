@@ -39,7 +39,7 @@ export const privacy = {
   },
   contact: {
     title: 'Contact Us',
-    description: 'If you have any questions about this Privacy Policy or our data practices, please contact us through our support channels.',
+    description: 'If you have any questions about this Privacy Policy, data practices, or abuse/takedown requests, please contact us at shikkesora@gmail.com.',
   },
   updates: {
     title: 'Policy Updates',

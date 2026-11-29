@@ -17,7 +17,7 @@ export default function TermsPage() {
         <section className="space-y-2 text-sm leading-relaxed text-text-secondary">
           <h2 className="text-lg font-semibold text-text-primary">1. Independent Community Service</h2>
           <p>
-            Torii is an independent rhythm game client and online leaderboard service. Torii is not affiliated with, endorsed by, or supported by ppy Pty Ltd. By creating an account or using Torii, you agree to these Terms and our{' '}
+            Torii is an independent rhythm game client and online leaderboard service. Torii is not affiliated with, endorsed by, or supported by any third-party rhythm game or its creators. By creating an account or using Torii, you agree to these Terms and our{' '}
             <Link to="/privacy-policy" className="text-torii hover:underline">Privacy Policy</Link>.
           </p>
         </section>
@@ -40,9 +40,12 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2 text-sm leading-relaxed text-text-secondary">
-          <h2 className="text-lg font-semibold text-text-primary">4. Open-Source Notices &amp; Availability</h2>
+          <h2 className="text-lg font-semibold text-text-primary">4. Open-Source Notices &amp; Contact</h2>
           <p>
-            The service is provided &ldquo;as is&rdquo; without warranty of uninterrupted availability. Open-source components remain governed by their respective MIT licences as documented in our source repositories.
+            The service is provided &ldquo;as is&rdquo; without warranty of uninterrupted availability. Open-source components remain governed by their respective MIT licences as documented in our source repositories. For abuse, takedown, or general inquiries, contact{' '}
+            <a href="mailto:shikkesora@gmail.com" className="text-torii hover:underline font-medium">
+              shikkesora@gmail.com
+            </a>.
           </p>
         </section>
       </div>

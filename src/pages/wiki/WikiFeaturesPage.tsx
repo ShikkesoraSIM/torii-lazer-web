@@ -110,7 +110,7 @@ export default function WikiFeaturesPage() {
       intro={
         <>
           Torii is an independent community project.
-          It is not affiliated with, endorsed by, or supported by ppy Pty Ltd.
+          It is not affiliated with, endorsed by, or supported by any third-party rhythm game or its creators.
           Here is what is in it.
         </>
       }

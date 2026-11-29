@@ -19,7 +19,7 @@ export default function DmcaPage() {
         <section className="space-y-2 text-sm leading-relaxed text-text-secondary">
           <h2 className="text-lg font-semibold text-text-primary">1. Independence &amp; Open-Source Licences</h2>
           <p>
-            Torii is an independent, community-operated rhythm game project and is not affiliated with, endorsed by, or sponsored by ppy Pty Ltd.
+            Torii is an independent, community-operated rhythm game project and is not affiliated with, endorsed by, or sponsored by any third-party rhythm game or its creators.
           </p>
           <p>
             Portions of the Torii client and framework derive from MIT-licensed open-source software, distributed in full compliance with their MIT licences and copyright notices. All bundled client audio, tracks, icons, and artwork are original Torii assets or third-party assets documented in our repository notices.
@@ -39,8 +39,8 @@ export default function DmcaPage() {
           <h2 className="text-lg font-semibold text-text-primary">3. How to Submit a Takedown Notice</h2>
           <p>
             If you believe that specific material hosted on our website or API infringes your copyright or trademark rights, please send a notice to{' '}
-            <a href="mailto:abuse@shikkesora.com" className="text-torii hover:underline font-medium">
-              abuse@shikkesora.com
+            <a href="mailto:shikkesora@gmail.com" className="text-torii hover:underline font-medium">
+              shikkesora@gmail.com
             </a>{' '}
             with the following information:
           </p>

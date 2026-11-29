@@ -6,7 +6,7 @@ export default function HomeFooter() {
       <div className="torii-home__footer-inner">
         <div>
           <p className="torii-home__footer-brand">Torii</p>
-          <p>A community-run rhythm game server. Not affiliated with, endorsed by, or supported by ppy Pty Ltd.</p>
+          <p>A community-run rhythm game server. Not affiliated with, endorsed by, or supported by any third-party rhythm game or its creators.</p>
           <p>Built with Torii Framework, with thanks to open-source contributors.</p>
           <p className="torii-home__art-credit">Some art and default avatars on Torii are AI-assisted.</p>
         </div>
@@ -15,6 +15,7 @@ export default function HomeFooter() {
           <Link to="/terms">Terms of Service</Link>
           <Link to="/dmca">Copyright / DMCA</Link>
           <Link to="/privacy-policy">Privacy Policy</Link>
+          <a href="mailto:shikkesora@gmail.com">Contact / Abuse</a>
           <a href="https://shikkesora.com" target="_blank" rel="noreferrer">shikkesora.com</a>
           <a href="https://lazer-api.shikkesora.com" target="_blank" rel="noreferrer">API</a>
         </nav>

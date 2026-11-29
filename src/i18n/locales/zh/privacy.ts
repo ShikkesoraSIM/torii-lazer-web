@@ -39,7 +39,7 @@ export const privacy = {
   },
   contact: {
     title: '联系我们',
-    description: '如果您对本隐私政策或我们的数据处理方式有任何疑问，请通过我们的支持渠道联系我们。',
+    description: '如果您对本隐私政策、数据处理方式或版权/滥用投诉有任何疑问，请通过 shikkesora@gmail.com 联系我们。',
   },
   updates: {
     title: '政策更新',
