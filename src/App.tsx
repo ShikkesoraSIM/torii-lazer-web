@@ -37,6 +37,8 @@ const HowToJoinPage = lazy(() => import('./pages/HowToJoinPage'));
 const BeatmapPage = lazy(() => import('./pages/BeatmapPage'));
 const BeatmapsPage = lazy(() => import('./pages/BeatmapsPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const DmcaPage = lazy(() => import('./pages/DmcaPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const WikiHubPage = lazy(() => import('./pages/wiki/WikiHubPage'));
 const WikiRulesPage = lazy(() => import('./pages/wiki/WikiRulesPage'));
@@ -108,6 +110,8 @@ function App() {
                     <Route path="friends" element={<FriendsPage />} />
                     <Route path="how-to-join" element={<HowToJoinPage />} />
                     <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+                    <Route path="terms" element={<TermsPage />} />
+                    <Route path="dmca" element={<DmcaPage />} />
                     <Route path="about" element={<AboutPage />} />
                     <Route path="wiki" element={<WikiHubPage />} />
                     <Route path="wiki/rules" element={<WikiRulesPage />} />

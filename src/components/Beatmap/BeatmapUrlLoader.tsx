@@ -73,7 +73,7 @@ const BeatmapUrlLoader: React.FC<BeatmapUrlLoaderProps> = ({ onLoad, className =
               type="url"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://osu.ppy.sh/beatmapsets/123456#osu/789012"
+              placeholder="https://lazer.shikkesora.com/beatmapsets/123456"
               className="w-full px-4 py-3 pl-10 pr-12 border border-white/10 rounded-xl 
                         bg-[#0d122c]/80 text-text-primary
                         focus:outline-none focus:ring-2 focus:ring-torii/60 focus:border-torii/50
@@ -116,15 +116,11 @@ const BeatmapUrlLoader: React.FC<BeatmapUrlLoaderProps> = ({ onLoad, className =
         <ul className="space-y-1.5 text-xs">
           <li className="flex items-start gap-2">
             <span className="text-osu-pink mt-0.5">●</span>
-            <code className="flex-1 bg-white/5 border border-white/10 px-2 py-1 rounded">https://osu.ppy.sh/beatmapsets/123456</code>
+            <code className="flex-1 bg-white/5 border border-white/10 px-2 py-1 rounded">/beatmapsets/123456</code>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-osu-pink mt-0.5">●</span>
-            <code className="flex-1 bg-white/5 border border-white/10 px-2 py-1 rounded">https://osu.ppy.sh/beatmapsets/123456#osu/789012</code>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-osu-pink mt-0.5">●</span>
-            <code className="flex-1 bg-white/5 border border-white/10 px-2 py-1 rounded">https://osu.ppy.sh/beatmaps/789012</code>
+            <code className="flex-1 bg-white/5 border border-white/10 px-2 py-1 rounded">/beatmaps/789012</code>
           </li>
         </ul>
       </div>

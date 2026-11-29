@@ -12,6 +12,8 @@ export default function HomeFooter() {
         </div>
         <nav aria-label="Footer resources">
           <Link to="/about">About Torii</Link>
+          <Link to="/terms">Terms of Service</Link>
+          <Link to="/dmca">Copyright / DMCA</Link>
           <Link to="/privacy-policy">Privacy Policy</Link>
           <a href="https://shikkesora.com" target="_blank" rel="noreferrer">shikkesora.com</a>
           <a href="https://lazer-api.shikkesora.com" target="_blank" rel="noreferrer">API</a>

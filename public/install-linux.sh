@@ -5,7 +5,7 @@
 #   curl -fsSL https://lazer.shikkesora.com/install-linux.sh | bash -s -- nova
 #
 # Downloads the latest AppImage for this machine into ~/.local/bin, adds Torii to
-# your application menu (desktop entry + icon + osu:// link handling), and opens
+# your application menu (desktop entry + icon + torii:// link handling), and opens
 # it. Torii keeps itself updated from there. Nothing needs root.
 #
 # Options (after "bash -s --"): torii | nova   the channel, default torii
@@ -97,7 +97,7 @@ Exec=$TARGET %U
 Icon=torii
 Terminal=false
 Categories=Game;
-MimeType=x-scheme-handler/osu;x-scheme-handler/osump;application/x-osu-beatmap-archive;application/x-osu-skin-archive;application/x-osu-replay;
+MimeType=x-scheme-handler/torii;application/x-osu-beatmap-archive;application/x-osu-skin-archive;application/x-osu-replay;
 StartupWMClass=torii
 EOF
 

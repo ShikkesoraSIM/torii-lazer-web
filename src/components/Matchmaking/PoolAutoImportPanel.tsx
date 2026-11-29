@@ -265,23 +265,6 @@ const PoolAutoImportPanel: React.FC<Props> = ({ poolId, rulesetId, onImported })
         </p>
       </div>
 
-      {/* ── Featured Artists toggle ── */}
-      <label className="flex items-center gap-3 cursor-pointer select-none">
-        <input
-          type="checkbox"
-          checked={filters.featured_artist}
-          onChange={(e) => setFilters((prev) => ({ ...prev, featured_artist: e.target.checked }))}
-          className="w-4 h-4 accent-osu-pink"
-        />
-        <div>
-          <div className="text-sm text-gray-200 font-semibold">Featured Artists only</div>
-          <div className="text-xs text-gray-500">
-            Limit to maps whose track is in the curated FA catalogue. Tighter pool, smaller
-            count.
-          </div>
-        </div>
-      </label>
-
       {/* ── Status checkboxes ── */}
       <div>
         <p className="text-xs uppercase tracking-wider text-gray-400 mb-2">Beatmap status</p>
