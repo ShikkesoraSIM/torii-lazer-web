@@ -430,8 +430,8 @@ export const settingsPage = {
         availableModes: '可用模式: {{count}} 个',
         modes: {
           osu: 'Torii',
-          osurx: 'osu! (Relax)',
-          osuap: 'osu! (Auto Pilot)', 
+          osurx: 'Torii (Relax)',
+          osuap: 'Torii (Autopilot)',
           taiko: 'Torii Drums',
           taikorx: 'Torii Drums (Relax)',
           fruits: 'Torii Fruits',

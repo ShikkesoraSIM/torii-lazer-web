@@ -167,15 +167,12 @@ const getActivityDescription = (activity: UserActivity, t: any) => {
                 alt={activity.achievement.name || activity.achievement.slug}
                 className="w-4 h-4 sm:w-5 sm:h-5"
               />
-              <a
-                href={`https://inex.osekai.net/medals/${activity.achievement.name || activity.achievement.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:underline text-xs sm:text-sm truncate max-w-[100px] sm:max-w-none"
+              <span
+                className="font-medium text-purple-600 dark:text-purple-400 text-xs sm:text-sm truncate max-w-[100px] sm:max-w-none"
                 title={activity.achievement.name || activity.achievement.slug}
               >
                 {activity.achievement.name || activity.achievement.slug}
-              </a>
+              </span>
             </>
           )}
         </div>

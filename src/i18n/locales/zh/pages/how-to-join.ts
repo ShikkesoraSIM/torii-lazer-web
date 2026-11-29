@@ -45,8 +45,8 @@ export const howToJoinPage = {
           "button": "下载 LazerAuthlibInjection"
         },
         "step2": {
-          "title": "将其作为规则集安装到 osu!lazer 中",
-          "description": "将下载的 LazerAuthlibInjection 作为规则集安装到 osu!lazer 中"
+          "title": "将其作为规则集安装到客户端中",
+          "description": "将下载的插件作为规则集安装到客户端中"
         },
         "step3": {
           "title": "启动游戏，进入 设置 → 游戏模式，然后填入以下信息：",
@@ -61,7 +61,7 @@ export const howToJoinPage = {
       },
       "warning": {
         "title": "重要提示",
-        "description": "虽然 ppy 明确声明不对 ruleset 进行反作弊检测，但我们建议您尽量不要将安装 AuthLibInject 后的 osu!lazer 客户端连接到官方服务器，可能会导致账号被封禁！"
+        "description": "请仅使用 Torii 官方客户端连接至 Torii 服务器，避免与其他服务器混用配置。"
       }
     }
   },

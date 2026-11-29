@@ -63,8 +63,7 @@ const AdminAnnouncements: React.FC = () => {
       <div className="rounded-lg border border-osu-pink/20 bg-osu-pink/5 p-4 text-sm text-gray-300">
         Sends an in-app popup notification to players. Optional PM mirror is sent by selected sender
         (leave sender empty to use fallback <span className="font-semibold text-white">user_id=2</span>, the
-        system bot account: <span className="font-semibold text-white">BanchoBot</span> / renamed{' '}
-        <span className="font-semibold text-white">ToriiHalo</span>).
+        system bot account <span className="font-semibold text-white">ToriiHalo</span>).
       </div>
 
       <form onSubmit={handleSend} className="space-y-4">
@@ -143,7 +142,7 @@ const AdminAnnouncements: React.FC = () => {
 
           <button
             type="button"
-            title="Pops the announcement up via lazer's medal-unlock overlay so it visually interrupts whatever the user is on. Off = regular notifications drawer entry only."
+            title="Pops the announcement up via Torii's medal-unlock overlay so it visually interrupts whatever the user is on. Off = regular notifications drawer entry only."
             className={`relative inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold border transition-all duration-200 active:scale-[0.98] ${
               showPopup
                 ? 'bg-torii/20 border-torii/40 text-torii shadow-[0_0_0_2px_rgba(79,143,255,0.15)]'

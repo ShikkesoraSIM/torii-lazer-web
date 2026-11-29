@@ -28,7 +28,7 @@ const STREAM_LABELS: Record<ClientStream, string> = {
   nova: 'Torii Nova',
   vanilla: 'Torii Vanilla',
   shigetiro: 'Torii Client', // legacy Shigetiro builds, folded under the Torii name
-  lazer: 'osu!lazer',
+  lazer: 'Torii (Legacy)',
   unknown: 'Unknown client',
 };
 
