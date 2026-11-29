@@ -429,14 +429,14 @@ export const settingsPage = {
         error: 'Failed to update default game mode, please try again',
         availableModes: 'Available modes: {{count}}',
         modes: {
-          osu: 'osu!',
+          osu: 'Torii',
           osurx: 'osu! (Relax)',
           osuap: 'osu! (Auto Pilot)',
-          taiko: 'osu!taiko',
-          taikorx: 'osu!taiko (Relax)',
-          fruits: 'osu!catch',
-          fruitsrx: 'osu!catch (Relax)',
-          mania: 'osu!mania'
+          taiko: 'Torii Drums',
+          taikorx: 'Torii Drums (Relax)',
+          fruits: 'Torii Fruits',
+          fruitsrx: 'Torii Fruits (Relax)',
+          mania: 'Torii Keys'
         }
       }
     }

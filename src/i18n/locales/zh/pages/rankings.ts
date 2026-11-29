@@ -10,10 +10,10 @@ export const rankingsPage = {
       score: '分数',
     },
     gameModes: {
-      osu: 'osu!',
-      taiko: 'osu!taiko',
-      fruits: 'osu!catch',
-      mania: 'osu!mania',
+      osu: 'Torii',
+      taiko: 'Torii Drums',
+      fruits: 'Torii Fruits',
+      mania: 'Torii Keys',
     },
     subModes: {
       vanilla: '常规',

@@ -13,10 +13,10 @@
     teamRankings: 'Team Rankings',
     loadingTeams: 'Loading team rankings data...',
     gameModes: {
-      osu: 'osu!',
-      taiko: 'osu!taiko',
-      fruits: 'osu!catch',
-      mania: 'osu!mania',
+      osu: 'Torii',
+      taiko: 'Torii Drums',
+      fruits: 'Torii Fruits',
+      mania: 'Torii Keys',
     },
     rankingTypes: {
       performance: 'Performance',

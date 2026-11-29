@@ -7,10 +7,10 @@ export const messagesPage = {
     },
     channels: {
       general: 'General',
-      osu: 'osu!',
-      taiko: 'osu!taiko',
-      fruits: 'osu!catch',
-      mania: 'osu!mania',
+      osu: 'Torii',
+      taiko: 'Torii Drums',
+      fruits: 'Torii Fruits',
+      mania: 'Torii Keys',
     },
     chat: {
       placeholder: 'Type a message...',

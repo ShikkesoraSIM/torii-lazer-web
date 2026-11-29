@@ -429,14 +429,14 @@ export const settingsPage = {
         error: '更新默认游戏模式失败，请重试',
         availableModes: '可用模式: {{count}} 个',
         modes: {
-          osu: 'osu!',
+          osu: 'Torii',
           osurx: 'osu! (Relax)',
           osuap: 'osu! (Auto Pilot)', 
-          taiko: 'osu!taiko',
-          taikorx: 'osu!taiko (Relax)',
-          fruits: 'osu!catch',
-          fruitsrx: 'osu!catch (Relax)',
-          mania: 'osu!mania'
+          taiko: 'Torii Drums',
+          taikorx: 'Torii Drums (Relax)',
+          fruits: 'Torii Fruits',
+          fruitsrx: 'Torii Fruits (Relax)',
+          mania: 'Torii Keys'
         }
       }
     }
