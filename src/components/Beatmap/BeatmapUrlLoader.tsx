@@ -50,7 +50,7 @@ const BeatmapUrlLoader: React.FC<BeatmapUrlLoaderProps> = ({ onLoad, className =
   };
 
   const isValidOsuUrl = (url: string) => {
-    return url.includes('osu.ppy.sh') && (url.includes('/beatmaps/') || url.includes('/beatmapsets/'));
+    return /^https?:\/\/[^/]+\/(beatmaps|beatmapsets)\//i.test(url);
   };
 
   return (

@@ -623,8 +623,8 @@ const AdminMatchmaking: React.FC = () => {
                         Add whole mapsets
                       </h4>
                       <p className="text-xs text-gray-500 mb-3">
-                        Paste beatmapset ids — the number after <code>/beatmapsets/</code> on the
-                        osu.ppy.sh URL. The backend expands each into its ranked diffs that match
+                        Paste beatmapset ids — the number after <code>/beatmapsets/</code> on a
+                        beatmapset URL. The backend expands each into its ranked diffs that match
                         the pool's mode AND your SR / length window, so you don't have to copy
                         every individual difficulty id.
                       </p>

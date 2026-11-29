@@ -369,9 +369,7 @@ export default function HowToJoinPage() {
             share your account, so pick whichever runs best on your device.
           </p>
           <p className="mx-auto mt-5 max-w-2xl text-sm text-white/70">
-            Torii is an independent community project, not an official osu! client or service.
-            It is not affiliated with, endorsed by, or supported by ppy Pty Ltd.
-            osu! is a trademark of ppy Pty Ltd. References to osu! identify the upstream project and compatibility only.
+            Torii is an independent community rhythm game project and is not affiliated with, endorsed by, or supported by any third-party rhythm game or its creators.
           </p>
         </motion.div>
 

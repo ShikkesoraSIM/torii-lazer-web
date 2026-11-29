@@ -42,7 +42,7 @@ const detectClientStream = (text: string, version: string | null): ClientStream 
   if (hay.includes('vanilla') || hay.includes('-vanilla')) return 'vanilla';
   if (hay.includes('shigetiro')) return 'shigetiro';
   if (hay.includes('torii')) return 'torii';
-  if (hay.includes('osu!') || hay.includes('osulazer') || hay.includes('osu lazer') || hay.includes('lazer'))
+  if (hay.includes('lazer'))
     return 'lazer';
 
   return 'unknown';

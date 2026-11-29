@@ -80,13 +80,14 @@ const DeviceManagement: React.FC = () => {
 
   // Get the device-type display name
   const getDeviceTypeName = (session: DeviceSession) => {
-    // If it's the osu!lazer client, show it as a desktop app
-    if (session.user_agent === 'osu!' || session.user_agent.toLowerCase().includes('osu!')) {
+    const ua = session.user_agent.toLowerCase();
+    // If it's the desktop/mobile game client, show it as an app
+    if (ua.includes('torii') || ua.endsWith('!')) {
       return t('settings.device.deviceTypes.app');
     }
 
     const type = session.device_type.toLowerCase();
-    if (type === 'osu_web') {
+    if (type.endsWith('_web')) {
       return 'Web browser';
     } else if (type.includes('mobile') || type.includes('phone')) {
       return t('settings.device.deviceTypes.mobile');
@@ -101,18 +102,19 @@ const DeviceManagement: React.FC = () => {
 
   // Get the client display name
   const getClientDisplayName = (session: DeviceSession) => {
+    const uaLower = session.user_agent.toLowerCase();
     // Check whether it's the Torii desktop/mobile client
-    if (session.user_agent === 'osu!' || session.user_agent.toLowerCase().includes('osu!') || session.user_agent.toLowerCase().includes('torii')) {
+    if (uaLower.includes('torii') || uaLower.endsWith('!')) {
       return 'Torii Client';
     }
 
     // Prefer a custom display name if present
-    if (session.client_display_name && session.client_display_name !== 'osu! web') {
+    if (session.client_display_name && !session.client_display_name.toLowerCase().endsWith(' web')) {
       return session.client_display_name;
     }
 
     // Otherwise return a name based on the device type
-    if (session.device_type === 'osu_web') {
+    if (session.device_type.endsWith('_web')) {
       return 'Torii Web';
     }
 
