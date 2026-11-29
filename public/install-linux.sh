@@ -36,8 +36,8 @@ esac
 # mata a curl con codigo 23 y el script abortaria sin decir nada.
 JSON=$(curl -fsSL "https://api.github.com/repos/$REPO/releases?per_page=50" || true)
 if [ "$STREAM" = "torii" ]; then
-  # estable = no prerelease: el tag termina en -torii (o -lazer en los viejos).
-  CANDIDATES=$(printf '%s\n' "$JSON" | sed -nE 's/.*"tag_name": *"([^"]+)".*/\1/p' | grep -E -- '-(torii|lazer)$' || true)
+  # estable = no prerelease: el tag termina en -torii.
+  CANDIDATES=$(printf '%s\n' "$JSON" | sed -nE 's/.*"tag_name": *"([^"]+)".*/\1/p' | grep -E -- '-torii$' || true)
 else
   CANDIDATES=$(printf '%s\n' "$JSON" | sed -nE 's/.*"tag_name": *"([^"]+)".*/\1/p' | grep -- "-$STREAM\$" || true)
 fi
