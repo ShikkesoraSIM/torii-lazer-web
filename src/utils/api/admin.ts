@@ -941,6 +941,7 @@ export type PollQuestionType = 'single_choice' | 'multi_choice' | 'scale' | 'sta
 export type PollIconKey = 'poll' | 'server' | 'bolt' | 'heart' | 'star' | 'chart' | 'sparkles' | 'chat';
 
 export type PollOptionColor = 'default' | 'gain' | 'cyan' | 'sky' | 'amber' | 'loss' | 'pink' | 'purple';
+export type PollOnlineMode = 'active_online' | 'gameplay' | 'online_only';
 
 export interface PollOption {
   id: string;
@@ -978,6 +979,8 @@ export interface AdminPollPayload {
   is_active: boolean;
   priority: number;
   min_playcount: number;
+  min_online_hours: number;
+  min_online_mode?: PollOnlineMode;
   starts_at?: string | null;
   ends_at?: string | null;
 }

@@ -6,11 +6,40 @@ import {
   type AdminPollPayload,
   type AdminPollResults,
   type PollIconKey,
+  type PollOnlineMode,
   type PollOptionColor,
   type PollQuestion,
   type PollQuestionType,
 } from '../../utils/api/admin';
 import LoadingSpinner from '../../components/UI/LoadingSpinner';
+
+const ONLINE_MODES: Array<{ value: PollOnlineMode; label: string; hint: string }> = [
+  {
+    value: 'active_online',
+    label: 'Online + Active Play (Recommended)',
+    hint: 'Player must be logged into Torii for these hours since creation AND play maps (blocks AFK menu idling).',
+  },
+  {
+    value: 'gameplay',
+    label: 'In-Map Gameplay Time Only',
+    hint: 'Counts only active beatmap play time earned after this poll was created.',
+  },
+  {
+    value: 'online_only',
+    label: 'Client Online Time Only',
+    hint: 'Counts all time connected in the Torii client after this poll was created.',
+  },
+];
+
+function formatHoursDuration(hours: number): string {
+  if (!hours || hours <= 0) return 'Immediate (no delay)';
+  const totalMinutes = Math.round(hours * 60);
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
+  if (h === 0) return `${m}m`;
+  if (m === 0) return `${h}h`;
+  return `${h}h ${m}m`;
+}
 
 const OPTION_COLORS: Array<{ value: PollOptionColor; label: string; hex: string }> = [
   { value: 'default', label: 'Default', hex: '#94a3b8' },
@@ -55,6 +84,8 @@ const PRESETS: Array<{ name: string; payload: AdminPollPayload }> = [
       is_active: true,
       priority: 10,
       min_playcount: 0,
+      min_online_hours: 0,
+      min_online_mode: 'active_online',
       questions: [
         {
           id: 'q1',
@@ -82,6 +113,8 @@ const PRESETS: Array<{ name: string; payload: AdminPollPayload }> = [
       is_active: true,
       priority: 10,
       min_playcount: 0,
+      min_online_hours: 0.5,
+      min_online_mode: 'active_online',
       questions: [
         {
           id: 'q1',
@@ -115,6 +148,8 @@ const PRESETS: Array<{ name: string; payload: AdminPollPayload }> = [
       is_active: true,
       priority: 5,
       min_playcount: 0,
+      min_online_hours: 0,
+      min_online_mode: 'active_online',
       questions: [
         {
           id: 'q1',
@@ -153,6 +188,8 @@ const PRESETS: Array<{ name: string; payload: AdminPollPayload }> = [
       is_active: true,
       priority: 5,
       min_playcount: 0,
+      min_online_hours: 0,
+      min_online_mode: 'active_online',
       questions: [
         {
           id: 'q1',
@@ -176,6 +213,8 @@ const PRESETS: Array<{ name: string; payload: AdminPollPayload }> = [
       is_active: true,
       priority: 15,
       min_playcount: 0,
+      min_online_hours: 0.5,
+      min_online_mode: 'active_online',
       questions: [
         {
           id: 'q1',
@@ -290,6 +329,8 @@ const EMPTY_FORM: AdminPollPayload = {
   is_active: true,
   priority: 0,
   min_playcount: 0,
+  min_online_hours: 0,
+  min_online_mode: 'active_online',
   starts_at: null,
   ends_at: null,
   questions: [makeDefaultQuestion('single_choice', 0)],
@@ -345,6 +386,8 @@ const AdminPolls: React.FC = () => {
       is_active: poll.is_active,
       priority: poll.priority,
       min_playcount: poll.min_playcount,
+      min_online_hours: poll.min_online_hours ?? 0,
+      min_online_mode: poll.min_online_mode || 'active_online',
       starts_at: poll.starts_at,
       ends_at: poll.ends_at,
       questions: JSON.parse(JSON.stringify(poll.questions || [])),
@@ -775,7 +818,7 @@ const AdminPolls: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">Min Playcount</label>
+              <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">Min Playcount (All-time)</label>
               <input
                 type="number"
                 min={0}
@@ -783,6 +826,51 @@ const AdminPolls: React.FC = () => {
                 onChange={(e) => setForm({ ...form, min_playcount: Number(e.target.value) || 0 })}
                 className="w-full px-3 py-2 rounded-lg bg-black/30 border border-white/15 text-sm"
               />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:col-span-2">
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <label className="block text-xs uppercase tracking-wider text-white/60">
+                  Min Online Hours (Since Created)
+                </label>
+                <span className="text-[11px] font-medium text-cyan-300">
+                  {formatHoursDuration(form.min_online_hours)}
+                </span>
+              </div>
+              <input
+                type="number"
+                min={0}
+                max={720}
+                step={0.25}
+                value={form.min_online_hours}
+                onChange={(e) => setForm({ ...form, min_online_hours: Math.max(0, Number(e.target.value) || 0) })}
+                className="w-full px-3 py-2 rounded-lg bg-black/30 border border-white/15 text-sm"
+              />
+              <p className="text-[11px] text-white/50 mt-1">
+                Wait until the player logs this many hours after the poll is created before showing it (0 = immediate, 0.5 = 30m).
+              </p>
+            </div>
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">
+                Hours Counting Mode
+              </label>
+              <select
+                value={form.min_online_mode || 'active_online'}
+                onChange={(e) => setForm({ ...form, min_online_mode: e.target.value as PollOnlineMode })}
+                disabled={(form.min_online_hours || 0) <= 0}
+                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-sm disabled:opacity-45"
+              >
+                {ONLINE_MODES.map((m) => (
+                  <option key={m.value} value={m.value}>
+                    {m.label}
+                  </option>
+                ))}
+              </select>
+              <p className="text-[11px] text-white/50 mt-1">
+                {(ONLINE_MODES.find((m) => m.value === (form.min_online_mode || 'active_online')) || ONLINE_MODES[0]).hint}
+              </p>
             </div>
           </div>
 
@@ -1230,6 +1318,22 @@ const AdminPolls: React.FC = () => {
                   {poll.reward_points > 0 && (
                     <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold">
                       +{poll.reward_points} pts
+                    </span>
+                  )}
+                  {(poll.min_online_hours ?? 0) > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-500/30 text-xs font-semibold">
+                      {`>= ${formatHoursDuration(poll.min_online_hours)} ${
+                        poll.min_online_mode === 'gameplay'
+                          ? 'gameplay'
+                          : poll.min_online_mode === 'online_only'
+                            ? 'online'
+                            : 'active online'
+                      }`}
+                    </span>
+                  )}
+                  {poll.min_playcount > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-white/10 text-white/75 text-xs font-medium">
+                      {`>= ${poll.min_playcount} plays`}
                     </span>
                   )}
                 </div>
