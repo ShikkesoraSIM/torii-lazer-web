@@ -904,7 +904,123 @@ export const adminAPI = {
     const response = await api.post(`/api/private/admin/profile-media-reviews/${reviewId}/revoke`);
     return response.data as ProfileMediaReview;
   },
+
+  // Torii Polls
+  getPolls: async (): Promise<{ polls: AdminPoll[] }> => {
+    const response = await api.get('/api/private/admin/polls');
+    return response.data;
+  },
+
+  createPoll: async (payload: AdminPollPayload): Promise<{ poll: AdminPoll }> => {
+    const response = await api.post('/api/private/admin/polls', payload);
+    return response.data;
+  },
+
+  updatePoll: async (pollId: number, payload: AdminPollPayload): Promise<{ poll: AdminPoll }> => {
+    const response = await api.put(`/api/private/admin/polls/${pollId}`, payload);
+    return response.data;
+  },
+
+  togglePoll: async (pollId: number): Promise<{ id: number; is_active: boolean }> => {
+    const response = await api.post(`/api/private/admin/polls/${pollId}/toggle`);
+    return response.data;
+  },
+
+  deletePoll: async (pollId: number): Promise<{ ok: boolean; id: number }> => {
+    const response = await api.delete(`/api/private/admin/polls/${pollId}`);
+    return response.data;
+  },
+
+  getPollResults: async (pollId: number): Promise<{ poll: AdminPoll; results: AdminPollResults }> => {
+    const response = await api.get(`/api/private/admin/polls/${pollId}/results`);
+    return response.data;
+  },
 };
+
+export type PollQuestionType = 'single_choice' | 'multi_choice' | 'scale' | 'stars' | 'yes_no' | 'text';
+export type PollIconKey = 'poll' | 'server' | 'bolt' | 'heart' | 'star' | 'chart' | 'sparkles' | 'chat';
+
+export type PollOptionColor = 'default' | 'gain' | 'cyan' | 'sky' | 'amber' | 'loss' | 'pink' | 'purple';
+
+export interface PollOption {
+  id: string;
+  label: string;
+  icon?: string;
+  color?: PollOptionColor | string;
+}
+
+export interface PollQuestion {
+  id: string;
+  type: PollQuestionType;
+  prompt: string;
+  required: boolean;
+  options?: PollOption[];
+  min_select?: number;
+  max_select?: number;
+  min?: number;
+  max?: number;
+  min_label?: string;
+  max_label?: string;
+  labels?: string[];
+  yes_label?: string;
+  no_label?: string;
+  placeholder?: string;
+  max_length?: number;
+}
+
+export interface AdminPollPayload {
+  title: string;
+  subtitle?: string;
+  icon: PollIconKey;
+  estimated_seconds: number;
+  reward_points: number;
+  questions: PollQuestion[];
+  is_active: boolean;
+  priority: number;
+  min_playcount: number;
+  starts_at?: string | null;
+  ends_at?: string | null;
+}
+
+export interface AdminPoll extends AdminPollPayload {
+  id: number;
+  created_by: number | null;
+  created_at: string | null;
+  updated_at: string | null;
+  response_count: number;
+  total_points_awarded: number;
+}
+
+export interface AdminPollQuestionResult {
+  id: string;
+  type: PollQuestionType;
+  prompt: string;
+  answered: number;
+  unanswered: number;
+  options?: Array<{ id: string; label: string; count: number; pct: number }>;
+  avg_selections?: number;
+  min?: number;
+  max?: number;
+  min_label?: string;
+  max_label?: string;
+  mean?: number | null;
+  median?: number | null;
+  distribution?: Array<{ value: number; count: number; pct: number }>;
+  yes_label?: string;
+  no_label?: string;
+  yes_count?: number;
+  no_count?: number;
+  yes_pct?: number;
+  no_pct?: number;
+  responses?: Array<{ response_id: number; user_id: number; username: string; value: string; submitted_at: string }>;
+  total_text_responses?: number;
+}
+
+export interface AdminPollResults {
+  total_responses: number;
+  total_points_awarded: number;
+  questions: AdminPollQuestionResult[];
+}
 
 export interface AnticheatAnalysisSummary {
   verdict: string;

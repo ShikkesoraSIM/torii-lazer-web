@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FiMail, FiLock, FiEye, FiEyeOff, FiArrowLeft, FiKey } from 'react-icons/fi';
 import { useTranslation } from 'react-i18next';
 import { Turnstile } from '@marsidev/react-turnstile';
+import { TURNSTILE_ENABLED } from '../utils/turnstile';
 import { useAuth } from '../hooks/useAuth';
 import LoadingSpinner from '../components/UI/LoadingSpinner';
 import { authAPI } from '../utils/api';
@@ -267,24 +268,26 @@ const PasswordResetPage: React.FC = () => {
                 )}
               </div>
 
-              <div className="flex justify-center">
-                <Turnstile
-                  ref={turnstileRef}
-                  siteKey={TURNSTILE_SITE_KEY}
-                  onSuccess={handleTurnstileSuccess}
-                  onError={handleTurnstileError}
-                  onExpire={handleTurnstileError}
-                  options={{
-                    theme: 'dark',
-                    size: 'normal',
-                  }}
-                />
-              </div>
+              {TURNSTILE_ENABLED && (
+                <div className="flex justify-center">
+                  <Turnstile
+                    ref={turnstileRef}
+                    siteKey={TURNSTILE_SITE_KEY}
+                    onSuccess={handleTurnstileSuccess}
+                    onError={handleTurnstileError}
+                    onExpire={handleTurnstileError}
+                    options={{
+                      theme: 'dark',
+                      size: 'normal',
+                    }}
+                  />
+                </div>
+              )}
 
               <div>
                 <button
                   type="submit"
-                  disabled={isLoading || !formData.email || !turnstileToken}
+                  disabled={isLoading || !formData.email || (TURNSTILE_ENABLED && !turnstileToken)}
                   className="torii-btn-primary w-full flex justify-center items-center text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isLoading ? <LoadingSpinner size="sm" /> : t('auth.passwordReset.sendCode')}
@@ -424,24 +427,26 @@ const PasswordResetPage: React.FC = () => {
                 )}
               </div>
 
-              <div className="flex justify-center">
-                <Turnstile
-                  ref={turnstileRef}
-                  siteKey={TURNSTILE_SITE_KEY}
-                  onSuccess={handleTurnstileSuccess}
-                  onError={handleTurnstileError}
-                  onExpire={handleTurnstileError}
-                  options={{
-                    theme: 'dark',
-                    size: 'normal',
-                  }}
-                />
-              </div>
+              {TURNSTILE_ENABLED && (
+                <div className="flex justify-center">
+                  <Turnstile
+                    ref={turnstileRef}
+                    siteKey={TURNSTILE_SITE_KEY}
+                    onSuccess={handleTurnstileSuccess}
+                    onError={handleTurnstileError}
+                    onExpire={handleTurnstileError}
+                    options={{
+                      theme: 'dark',
+                      size: 'normal',
+                    }}
+                  />
+                </div>
+              )}
 
               <div>
                 <button
                   type="submit"
-                  disabled={isLoading || !formData.resetCode || !formData.newPassword || !formData.confirmPassword || !turnstileToken}
+                  disabled={isLoading || !formData.resetCode || !formData.newPassword || !formData.confirmPassword || (TURNSTILE_ENABLED && !turnstileToken)}
                   className="torii-btn-primary w-full flex justify-center items-center text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isLoading ? <LoadingSpinner size="sm" /> : t('auth.passwordReset.resetPassword')}

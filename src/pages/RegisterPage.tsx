@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FiUser, FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
 import { useTranslation } from 'react-i18next';
 import { Turnstile } from '@marsidev/react-turnstile';
+import { TURNSTILE_ENABLED } from '../utils/turnstile';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
 import LoadingSpinner from '../components/UI/LoadingSpinner';
@@ -342,36 +343,38 @@ const RegisterPage: React.FC = () => {
               )}
             </div>
 
-            <div className="flex flex-col items-center gap-2 pt-1">
-              <Turnstile
-                ref={turnstileRef}
-                siteKey={TURNSTILE_SITE_KEY}
-                onSuccess={handleTurnstileSuccess}
-                onError={handleTurnstileError}
-                onExpire={handleTurnstileError}
-                options={{
-                  theme: isAero ? 'light' : 'dark',
-                  size: 'normal',
-                }}
-              />
-              {turnstileTimedOut && !turnstileToken && (
-                <div className="text-center text-xs text-amber-300 space-y-1">
-                  <p>Security check is taking unusually long to load.</p>
-                  <button
-                    type="button"
-                    onClick={handleRetryTurnstile}
-                    className="text-torii hover:text-torii-hover hover:underline font-medium"
-                  >
-                    Retry verification
-                  </button>
-                </div>
-              )}
-            </div>
+            {TURNSTILE_ENABLED && (
+              <div className="flex flex-col items-center gap-2 pt-1">
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={TURNSTILE_SITE_KEY}
+                  onSuccess={handleTurnstileSuccess}
+                  onError={handleTurnstileError}
+                  onExpire={handleTurnstileError}
+                  options={{
+                    theme: isAero ? 'light' : 'dark',
+                    size: 'normal',
+                  }}
+                />
+                {turnstileTimedOut && !turnstileToken && (
+                  <div className="text-center text-xs text-amber-300 space-y-1">
+                    <p>Security check is taking unusually long to load.</p>
+                    <button
+                      type="button"
+                      onClick={handleRetryTurnstile}
+                      className="text-torii hover:text-torii-hover hover:underline font-medium"
+                    >
+                      Retry verification
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
 
             <div>
               <button
                 type="submit"
-                disabled={isLoading || !turnstileToken}
+                disabled={isLoading || (TURNSTILE_ENABLED && !turnstileToken)}
                 className="torii-btn-primary w-full flex justify-center items-center text-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (

@@ -1,4 +1,4 @@
-const PROD_API_BASE_URL = 'https://lazer-api.shikkesora.com';
+const PROD_API_BASE_URL = 'https://api.toriinova.com';
 
 const isLocalApiHost = (value: string): boolean => {
   const normalized = value.trim().replace(/\/+$/, '');

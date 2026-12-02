@@ -11,6 +11,7 @@ const AdminBadges = lazy(() => import('./AdminBadges'));
 const AdminTeams = lazy(() => import('./AdminTeams'));
 const AdminDailyChallenges = lazy(() => import('./AdminDailyChallenges'));
 const AdminAnnouncements = lazy(() => import('./AdminAnnouncements'));
+const AdminPolls = lazy(() => import('./AdminPolls'));
 const AdminLoginAudit = lazy(() => import('./AdminLoginAudit'));
 const AdminDonations = lazy(() => import('./AdminDonations'));
 const AdminMatchmaking = lazy(() => import('./AdminMatchmaking'));
@@ -30,6 +31,7 @@ type AdminTab =
   | 'daily-challenges'
   | 'matchmaking'
   | 'announcements'
+  | 'polls'
   | 'login-audit'
   | 'name-changes'
   | 'media-review'
@@ -457,6 +459,22 @@ const AdminPanel: React.FC = () => {
                     <span>Changelog</span>
                   </div>
                 </button>
+
+                <button
+                  onClick={() => setActiveTab('polls')}
+                  className={`w-full text-left px-3 py-2.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-torii/40 ${
+                    activeTab === 'polls'
+                      ? 'bg-torii/10 text-torii font-medium'
+                      : 'text-white/70 hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span>Polls</span>
+                  </div>
+                </button>
               </nav>
             </div>
           </div>
@@ -476,6 +494,7 @@ const AdminPanel: React.FC = () => {
                     {activeTab === 'daily-challenges' && 'Daily Challenge Management'}
                     {activeTab === 'matchmaking' && 'Matchmaking Pool Management'}
                     {activeTab === 'announcements' && 'Global Announcements'}
+                    {activeTab === 'polls' && 'In-Game Polls & Surveys'}
                     {activeTab === 'login-audit' && 'Login Audit & Client Hashes'}
                     {activeTab === 'name-changes' && 'Username Change Requests'}
                     {activeTab === 'media-review' && 'NSFW Media Review'}
@@ -502,6 +521,7 @@ const AdminPanel: React.FC = () => {
                   {activeTab === 'daily-challenges' && <AdminDailyChallenges />}
                   {activeTab === 'matchmaking' && <AdminMatchmaking />}
                   {activeTab === 'announcements' && <AdminAnnouncements />}
+                  {activeTab === 'polls' && <AdminPolls />}
                   {activeTab === 'login-audit' && <AdminLoginAudit />}
                   {activeTab === 'name-changes' && <AdminNameChanges />}
                   {activeTab === 'media-review' && <AdminMediaReview />}
