@@ -20,6 +20,7 @@ const AdminChangelogEditor = lazy(() => import('./AdminChangelogEditor'));
 const AdminAnticheat = lazy(() => import('./AdminAnticheat'));
 const AdminNameChanges = lazy(() => import('./AdminNameChanges'));
 const AdminMediaReview = lazy(() => import('./AdminMediaReview'));
+const AdminTelemetry = lazy(() => import('./AdminTelemetry'));
 
 
 type AdminTab =
@@ -38,7 +39,8 @@ type AdminTab =
   | 'anticheat'
   | 'donations'
   | 'maintenance'
-  | 'changelog';
+  | 'changelog'
+  | 'telemetry';
 
 interface AdminStats {
   total_users: number;
@@ -475,6 +477,22 @@ const AdminPanel: React.FC = () => {
                     <span>Polls</span>
                   </div>
                 </button>
+
+                <button
+                  onClick={() => setActiveTab('telemetry')}
+                  className={`w-full text-left px-3 py-2.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-torii/40 ${
+                    activeTab === 'telemetry'
+                      ? 'bg-torii/10 text-torii font-medium'
+                      : 'text-white/70 hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 13h4l3-9 4 18 3-9h4" />
+                    </svg>
+                    <span>Telemetry</span>
+                  </div>
+                </button>
               </nav>
             </div>
           </div>
@@ -502,6 +520,7 @@ const AdminPanel: React.FC = () => {
                     {activeTab === 'donations' && 'Donations'}
                     {activeTab === 'maintenance' && 'Maintenance Mode'}
                     {activeTab === 'changelog' && 'Changelog Editor'}
+                    {activeTab === 'telemetry' && 'Telemetry Hub'}
                   </div>
                 </div>
               </div>
@@ -529,6 +548,7 @@ const AdminPanel: React.FC = () => {
                   {activeTab === 'donations' && <AdminDonations />}
                   {activeTab === 'maintenance' && <AdminMaintenance />}
                   {activeTab === 'changelog' && <AdminChangelogEditor />}
+                  {activeTab === 'telemetry' && <AdminTelemetry />}
                 </Suspense>
               </div>
             </div>

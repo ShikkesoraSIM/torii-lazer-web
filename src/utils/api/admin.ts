@@ -935,6 +935,32 @@ export const adminAPI = {
     const response = await api.get(`/api/private/admin/polls/${pollId}/results`);
     return response.data;
   },
+
+  // Torii Unified Telemetry Hub
+  getTelemetryOverview: async (params?: { days?: number; stream?: string }): Promise<AdminTelemetryOverview> => {
+    const response = await api.get('/api/private/admin/telemetry/overview', { params });
+    return response.data;
+  },
+
+  getTelemetryUx: async (params?: { days?: number; stream?: string }): Promise<AdminTelemetryUx> => {
+    const response = await api.get('/api/private/admin/telemetry/ux', { params });
+    return response.data;
+  },
+
+  getTelemetrySettings: async (params?: { days?: number; stream?: string }): Promise<AdminTelemetrySettings> => {
+    const response = await api.get('/api/private/admin/telemetry/settings', { params });
+    return response.data;
+  },
+
+  getTelemetryHiccups: async (params?: { days?: number }): Promise<AdminTelemetryHiccups> => {
+    const response = await api.get('/api/private/admin/telemetry/hiccups', { params });
+    return response.data;
+  },
+
+  getTelemetryServer: async (params?: { minutes?: number }): Promise<AdminTelemetryServer> => {
+    const response = await api.get('/api/private/admin/telemetry/server', { params });
+    return response.data;
+  },
 };
 
 export type PollQuestionType = 'single_choice' | 'multi_choice' | 'scale' | 'stars' | 'yes_no' | 'text';
@@ -1106,4 +1132,244 @@ export interface AnticheatBulkJob {
   finished_at: string | null;
   error?: string;
   filters: Record<string, unknown>;
+}
+
+export interface TelemetryBucketItem {
+  value: string;
+  count: number;
+  percent: number;
+}
+
+export interface TelemetryBoolStat {
+  enabled: number;
+  total: number;
+  percent: number;
+}
+
+export interface AdminTelemetryOverview {
+  window_days: number;
+  stream: string | null;
+  generated_at: string;
+  kpis: {
+    settings_installs: number;
+    ux_installs: number;
+    ux_total_events: number;
+    ux_total_sessions: number;
+    song_select_installs: number;
+    mod_select_installs: number;
+    mod_swipe_rate_pct: number;
+    store_click_rate_pct: number;
+    hiccups_count: number;
+    hiccups_devices: number;
+    hiccups_max_ms: number;
+    dau_24h: number;
+    wau_7d: number;
+    mau_30d: number;
+    scores_24h: number;
+    scores_window: number;
+    polls_active: number;
+    polls_responses: number;
+    http_requests_60m: number;
+    http_error_5xx_pct: number;
+    http_p50_ms: number | null;
+    http_p95_ms: number | null;
+    http_p99_ms: number | null;
+  };
+  daily_scores: Array<{ date: string; scores: number; players: number }>;
+}
+
+export interface AdminTelemetryUxSongControl {
+  event_key: string;
+  label: string;
+  group: string;
+  unique_installs: number;
+  total_count: number;
+  sessions_count: number;
+  pct_of_ss: number;
+  pct_of_active: number;
+  clicks_per_user: number;
+  tier: string;
+  last_seen_at: string | null;
+}
+
+export interface AdminTelemetryUxPrefixItem {
+  event_key: string;
+  slug: string;
+  unique_installs: number;
+  total_count: number;
+  sessions_count: number;
+  pct: number;
+  pct_of_opens?: number;
+  clicks_per_user: number;
+}
+
+export interface AdminTelemetryUx {
+  window_days: number;
+  stream: string | null;
+  generated_at: string;
+  denominators: {
+    active_installs: number;
+    total_events: number;
+    song_select_installs: number;
+    mod_select_installs: number;
+    mod_swipers: number;
+    store_openers: number;
+  };
+  versions: TelemetryBucketItem[];
+  song_select: {
+    controls: AdminTelemetryUxSongControl[];
+    cut_candidates: AdminTelemetryUxSongControl[];
+    sort_modes: AdminTelemetryUxPrefixItem[];
+    group_modes: AdminTelemetryUxPrefixItem[];
+    lb_scopes: AdminTelemetryUxPrefixItem[];
+    lb_sorts: AdminTelemetryUxPrefixItem[];
+    options_items: AdminTelemetryUxPrefixItem[];
+    modern_vs_classic: {
+      modern_installs: number;
+      classic_installs: number;
+      modern_enters: number;
+      classic_enters: number;
+    };
+  };
+  mod_select: {
+    funnel: Array<{
+      step: string;
+      label: string;
+      installs: number;
+      total_count: number;
+      pct_of_opens: number;
+      pct_of_prev: number;
+    }>;
+    top_mods: AdminTelemetryUxPrefixItem[];
+    after_scroll_mods: AdminTelemetryUxPrefixItem[];
+    columns: AdminTelemetryUxPrefixItem[];
+    controls: Array<{
+      event_key: string;
+      label: string;
+      unique_installs: number;
+      total_count: number;
+      pct_of_opens: number;
+    }>;
+  };
+  toolbar: {
+    buttons: Array<{
+      event_key: string;
+      label: string;
+      unique_installs: number;
+      total_count: number;
+      pct_of_active: number;
+      clicks_per_user: number;
+    }>;
+    rulesets: AdminTelemetryUxPrefixItem[];
+  };
+  store: {
+    funnel: Array<{
+      step: string;
+      label: string;
+      installs: number;
+      total_count: number;
+      pct_of_active: number;
+    }>;
+    tabs: AdminTelemetryUxPrefixItem[];
+    redeem_clicks: { installs: number; total_count: number };
+  };
+  raw_events: Array<{
+    event_key: string;
+    unique_installs: number;
+    total_count: number;
+    sessions_count: number;
+    pct_of_active: number;
+    clicks_per_user: number;
+    last_seen_at: string | null;
+  }>;
+}
+
+export interface AdminTelemetrySettings {
+  window_days: number;
+  stream: string | null;
+  total_installs: number;
+  by_stream: TelemetryBucketItem[];
+  by_platform: TelemetryBucketItem[];
+  by_version: TelemetryBucketItem[];
+  by_ui_theme: TelemetryBucketItem[];
+  by_renderer: TelemetryBucketItem[];
+  by_audio_mode: TelemetryBucketItem[];
+  booleans: Record<string, TelemetryBoolStat>;
+  enums: Record<string, TelemetryBucketItem[]>;
+  numerics?: Record<string, TelemetryBucketItem[]>;
+}
+
+export interface AdminTelemetryHiccups {
+  window_days: number;
+  generated_at: string;
+  summary: {
+    total_reports: number;
+    unique_devices: number;
+    avg_ms: number;
+    p50_ms: number;
+    p95_ms: number;
+    max_ms: number;
+    gen2_gc_pct: number;
+  };
+  severity_buckets: Array<{ label: string; count: number; percent: number }>;
+  by_cause: Array<{ value: string; count: number; percent: number; devices: number; avg_ms: number; max_ms: number }>;
+  by_screen: Array<{ value: string; count: number; percent: number; devices: number; avg_ms: number; max_ms: number }>;
+  by_version: Array<{ value: string; count: number; percent: number; devices: number; avg_ms: number; max_ms: number }>;
+  by_platform: Array<{ value: string; count: number; percent: number; devices: number; avg_ms: number; max_ms: number }>;
+  recent_worst: Array<{
+    frame_ms: number;
+    likely_cause: string;
+    screen: string;
+    version: string;
+    platform: string;
+    gen2_delta: number;
+    memory_mb: number;
+    captured_at: string | null;
+  }>;
+}
+
+export interface AdminTelemetryServer {
+  window_minutes: number;
+  minutes_present: number;
+  generated_at: string;
+  totals: {
+    requests: number;
+    rps_avg: number;
+    avg_ms: number;
+    error_5xx_rate_pct: number;
+    error_4xx_rate_pct: number;
+    p50_ms: number | null;
+    p95_ms: number | null;
+    p99_ms: number | null;
+    status_classes: {
+      '2xx': number;
+      '3xx': number;
+      '4xx': number;
+      '5xx': number;
+      '429': number;
+    };
+  };
+  series: Array<{
+    minute_ts: number;
+    label: string;
+    total: number;
+    rps: number;
+    err_5xx: number;
+    err_4xx: number;
+    err_429: number;
+    p50_ms: number | null;
+    p95_ms: number | null;
+    p99_ms: number | null;
+  }>;
+  top_error_routes: Array<{
+    route: string;
+    code: string;
+    status: number;
+    component: string;
+    severity: string;
+    count: number;
+    max_ms: number;
+    last_seen: string | null;
+  }>;
+  recent_errors: Array<Record<string, unknown>>;
 }
