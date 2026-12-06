@@ -91,6 +91,8 @@ const ACHIEVEMENTS: Record<number, { name: string; description: string; assets_i
   134: { name: 'Triad Vortex', description: 'Three swirling currents pulled into chaos.', assets_id: 'all-secret-meticulousmayhem', category: 'Hush-Hush' },
   135: { name: 'Can He Even Hear Anything?', description: 'Tuned to the heavens — for better or for much, much worse.', assets_id: 'torii-secret-pitch-high', category: 'Hush-Hush' },
   136: { name: 'From The Abyss', description: 'Tuned to depths the surface was never meant to hear.', assets_id: 'torii-secret-pitch-low', category: 'Hush-Hush' },
+  137: { name: "Curator's Debut", description: 'Your first shelf is open to the world.', assets_id: 'torii-collection-first', category: 'Skill & Dedication' },
+  138: { name: 'Grand Archivist', description: 'Collecting, collectionism... collectionate? You might have a problem.', assets_id: 'torii-secret-collection-archivist', category: 'Hush-Hush' },
 };
 
 const AchievementMedal: React.FC<{
