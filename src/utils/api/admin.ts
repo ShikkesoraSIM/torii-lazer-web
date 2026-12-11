@@ -110,7 +110,7 @@ export const adminAPI = {
   },
 
   // ─── Per-user recalculation queue ──────────────────────────────────
-  // Fire-and-forget — the POST returns immediately; poll the GET for
+  // Fire-and-forget - the POST returns immediately; poll the GET for
   // pending/running/recent state. The actual subprocess that does the
   // work lives behind app/service/recalculation_service.py on the
   // server, with a single concurrent worker so multiple admins can
@@ -131,10 +131,10 @@ export const adminAPI = {
     };
   },
 
-  // Manual score submission — upload a player's .osr and land the play.
+  // Manual score submission - upload a player's .osr and land the play.
   // Preview is a dry-run (parse + resolve, no writes); commit inserts it.
   // FormData fields: `replay` (the .osr File) + optional `user_id`. Do NOT
-  // set Content-Type — axios derives multipart/form-data from the FormData.
+  // set Content-Type - axios derives multipart/form-data from the FormData.
   manualSubmitPreview: async (formData: FormData) => {
     const response = await api.post('/api/private/admin/manual-submit/preview', formData);
     return response.data as ManualSubmitPreview;
@@ -168,7 +168,7 @@ export const adminAPI = {
   // (is_supporter / has_supported / donor_end_at / total_supporter_months
   // / support_level) is identical to what a real donation would produce.
   //
-  // Use this instead of trying to grant supporter via the `badge` field —
+  // Use this instead of trying to grant supporter via the `badge` field -
   // adding a badge alone doesn't flip the supporter booleans the client
   // checks for gating (e.g. the UI accent hue picker). The user must log
   // out and back in for client-cached LocalUser to refetch and unlock
@@ -377,8 +377,8 @@ export const adminAPI = {
    *   rolled beatmap.
    *
    * Errors:
-   *   404 — no beatmap matched the filters; loosen the star range.
-   *   409 — a challenge already exists for that date.
+   *   404 - no beatmap matched the filters; loosen the star range.
+   *   409 - a challenge already exists for that date.
    */
   pickRandomDailyChallenge: async (payload: {
     date?: string; // YYYY-MM-DD; defaults to today UTC server-side.
@@ -425,13 +425,13 @@ export const adminAPI = {
    * accurate because Torii's mod set rarely changes.
    *
    * Shape normalisation: the server's `API_MODS` is a
-   * `dict[ruleset_id, dict[acronym, Mod]]` — an inner DICT keyed by
+   * `dict[ruleset_id, dict[acronym, Mod]]` - an inner DICT keyed by
    * mod acronym. The bundled JSON (read straight from `mods.json`) is
-   * a `dict[ruleset_id, Mod[]]` — an inner ARRAY. The picker expects
+   * a `dict[ruleset_id, Mod[]]` - an inner ARRAY. The picker expects
    * the array shape, so we normalise the server response here.
    */
   getModsCatalog: async (): Promise<ModCatalogByRuleset> => {
-    /** Pull only entries that look like a real Mod definition — guards against
+    /** Pull only entries that look like a real Mod definition - guards against
      *  a future server adding metadata keys (e.g. `_checksum`) that would
      *  otherwise pollute the array fed to ModPicker. M4 audit fix. */
     const looksLikeMod = (v: unknown): boolean =>
@@ -447,7 +447,7 @@ export const adminAPI = {
           // dict-of-acronym → array, dropping anything that isn't a Mod definition.
           out[ruleset] = (Object.values(value).filter(looksLikeMod) as ModCatalogByRuleset[string]);
         } else {
-          // Unrecognised shape — bail to bundled fallback.
+          // Unrecognised shape - bail to bundled fallback.
           return null;
         }
       }
@@ -459,7 +459,7 @@ export const adminAPI = {
       const normalized = normalize(response.data?.rulesets);
       return normalized ?? await loadBundledModsCatalog();
     } catch {
-      // 404 (endpoint missing on old server) or any network error —
+      // 404 (endpoint missing on old server) or any network error -
       // fall back to the bundled copy.
       return await loadBundledModsCatalog();
     }
@@ -600,7 +600,7 @@ export const adminAPI = {
   },
 
   updateTeam: async (teamId: number, teamData: FormData) => {
-    // No explicit Content-Type — axios + the runtime derive
+    // No explicit Content-Type - axios + the runtime derive
     // "multipart/form-data; boundary=…" automatically from the FormData
     // body. Hard-setting Content-Type to a bare "multipart/form-data"
     // suppresses that auto-derivation and leaves the boundary missing,
@@ -651,7 +651,7 @@ export const adminAPI = {
     online_only: boolean;
     sender_username?: string;
     // When true the backend ALSO emits a synthetic UserAchievementUnlock
-    // per recipient, which the lazer client renders via its medal-popup
+    // per recipient, which the Torii client renders via its medal-popup
     // overlay -- a much louder UX than the regular notifications drawer.
     show_popup?: boolean;
   }) => {
@@ -837,6 +837,154 @@ export const adminAPI = {
   getAnticheatBulkJob: async (jobId: string) => {
     const response = await api.get(`/api/private/admin/anticheat/reanalyze-jobs/${jobId}`);
     return response.data as AnticheatBulkJob;
+  },
+
+  // Anti-cheat v2: Overview, Triage, Integrity, OTD/Peripherals, Multi-account & Dossier
+  getAnticheatOverview: async () => {
+    const response = await api.get('/api/private/admin/anticheat/overview');
+    return response.data as AnticheatOverview;
+  },
+
+  getAnticheatTriage: async (params?: {
+    category?: string;
+    risk?: string;
+    review_status?: string;
+    search?: string;
+    limit?: number;
+    offset?: number;
+  }) => {
+    const response = await api.get('/api/private/admin/anticheat/triage', { params });
+    return response.data as { total: number; items: AnticheatProfileRow[] };
+  },
+
+  setAnticheatReview: async (
+    userId: number,
+    payload: { review_status: 'open' | 'reviewed' | 'watching'; review_note?: string },
+  ) => {
+    const response = await api.post(`/api/private/admin/anticheat/users/${userId}/review`, payload);
+    return response.data as {
+      user_id: number;
+      review_status: string;
+      review_note: string | null;
+      reviewed_by: number | null;
+      reviewed_at: string | null;
+    };
+  },
+
+  getAnticheatIntegrity: async (params?: {
+    only_flagged?: boolean;
+    limit?: number;
+    offset?: number;
+  }) => {
+    const response = await api.get('/api/private/admin/anticheat/integrity', { params });
+    return response.data as { total: number; items: AnticheatProfileRow[] };
+  },
+
+  getAnticheatOtd: async (params?: {
+    search?: string;
+    status_filter?: string;
+    limit?: number;
+    offset?: number;
+  }) => {
+    const response = await api.get('/api/private/admin/anticheat/otd', { params });
+    return response.data as {
+      total: number;
+      items: AnticheatProfileRow[];
+      top_filters: Array<{ name: string; count: number; status?: string }>;
+      top_plugins: Array<{ name: string; count: number; status?: string }>;
+      top_drivers?: Array<{ name: string; count: number }>;
+    };
+  },
+
+  getAnticheatOtdCatalog: async () => {
+    const response = await api.get('/api/private/admin/anticheat/otd/catalog');
+    return response.data as {
+      official_hashes_count?: number;
+      dissected_samples_count?: number;
+      items: OtdCatalogItem[];
+    };
+  },
+
+  getAnticheatOtdSample: async (sha16: string) => {
+    const response = await api.get(`/api/private/admin/anticheat/otd/samples/${encodeURIComponent(sha16)}`);
+    return response.data as OtdDissectedSample;
+  },
+
+  dissectUploadedOtdDll: async (payload: { file_name: string; dll_b64: string }) => {
+    const response = await api.post('/api/private/admin/anticheat/otd/samples/dissect', payload);
+    return response.data as OtdDissectedSample;
+  },
+
+  redecompileAnticheatOtdSample: async (sha16: string) => {
+    const response = await api.post(
+      `/api/private/admin/anticheat/otd/samples/${encodeURIComponent(sha16)}/redecompile`,
+    );
+    return response.data as OtdDissectedSample;
+  },
+
+  syncOfficialOtdCatalog: async (fetchRemote = true) => {
+    const response = await api.post('/api/private/admin/anticheat/otd/catalog/sync-official', null, {
+      params: { fetch_remote: fetchRemote },
+    });
+    return response.data as {
+      official_hashes_total: number;
+      new_hashes_added: number;
+      catalog_auto_approved: number;
+      catalog_unlisted: number;
+      profiles_recomputed: number;
+    };
+  },
+
+  upsertAnticheatOtdCatalog: async (payload: {
+    plugin_key: string;
+    display_name?: string;
+    sha256_prefix?: string | null;
+    status: 'approved' | 'unknown' | 'suspicious' | 'banned';
+    notes?: string;
+  }) => {
+    const response = await api.put('/api/private/admin/anticheat/otd/catalog', payload);
+    return response.data as {
+      plugin_key: string;
+      status: string;
+      profiles_recomputed: number;
+    };
+  },
+
+  getAnticheatMultiAccount: async (params?: {
+    only_banned_links?: boolean;
+    limit?: number;
+    offset?: number;
+  }) => {
+    const response = await api.get('/api/private/admin/anticheat/multi-account', { params });
+    return response.data as { total: number; items: AnticheatProfileRow[] };
+  },
+
+  getAnticheatUserDossier: async (userId: number) => {
+    const response = await api.get(`/api/private/admin/anticheat/users/${userId}/dossier`);
+    return response.data as AnticheatUserDossier;
+  },
+
+  setAnticheatWatchRawHid: async (userId: number, watchRawHid: boolean) => {
+    const response = await api.post(`/api/private/admin/anticheat/users/${userId}/watch-raw-hid`, {
+      watch_raw_hid: watchRawHid,
+    });
+    return response.data as {
+      user_id: number;
+      watch_raw_hid: boolean;
+      review_status: string;
+    };
+  },
+
+  getScoreRawHidTrace: async (scoreId: number) => {
+    const response = await api.get(`/api/private/admin/anticheat/scores/${scoreId}/raw-hid`);
+    return response.data as AnticheatRawHidTraceResponse;
+  },
+
+  backfillAnticheatProfiles: async (limit = 500) => {
+    const response = await api.post('/api/private/admin/anticheat/backfill-profiles', null, {
+      params: { limit },
+    });
+    return response.data as { backfilled: number };
   },
 
   // ─── Username change requests ──────────────────────────────────────
@@ -1372,4 +1520,232 @@ export interface AdminTelemetryServer {
     last_seen: string | null;
   }>;
   recent_errors: Array<Record<string, unknown>>;
+}
+
+export interface AnticheatOverview {
+  total_profiles: number;
+  open_triage: number;
+  by_risk: {
+    critical: number;
+    suspicious: number;
+    review: number;
+    clean: number;
+  };
+  integrity_flagged: number;
+  otd_users: number;
+  otd_flagged: number;
+  multi_account_flagged: number;
+  authguard_verified: number;
+  watching_raw_hid?: number;
+  raw_hid_scores?: number;
+  open_alerts: number;
+  replay_critical: number;
+  replay_suspicious: number;
+  platforms: Record<string, number>;
+}
+
+export interface AnticheatOtdPlugin {
+  name: string;
+  hash: string | null;
+  key: string;
+  status: 'approved' | 'unknown' | 'suspicious' | 'banned' | string;
+  notes: string | null;
+  is_official_otd?: boolean;
+  hash_mismatch?: boolean;
+  has_sample?: boolean;
+  sample_threat_level?: string | null;
+  capability_flags?: string[];
+  dissect_summary?: string | null;
+}
+
+export interface AnticheatOtdFilterDetail {
+  name: string;
+  full_path: string;
+  source: 'builtin' | 'external_plugin' | 'unknown_source' | string;
+  plugin_dll: string | null;
+  plugin_hash: string | null;
+  plugin_status?: 'approved' | 'unknown' | 'suspicious' | 'banned' | string;
+  is_official_otd?: boolean;
+  live_unsaved?: boolean;
+  settings: Array<{ property: string; value: string }>;
+}
+
+export interface AnticheatDetectedDriver {
+  id: string;
+  name: string;
+  process: string;
+  exe_hash: string | null;
+  config_summary: string | null;
+  suspicious: boolean;
+}
+
+export interface AnticheatHidDevice {
+  vid_pid: string;
+  name: string;
+  kind: string;
+  usage_page: string;
+  virtual_or_suspicious: boolean;
+}
+
+export interface AnticheatRawHidScoreSummary {
+  score_id: number;
+  beatmap_id: number | null;
+  has_tablet_correlation: boolean;
+  primary_vid_pid: string | null;
+  raw_source?: string | null;
+  live_otd_filters?: AnticheatOtdFilterDetail[];
+  raw_sample_count: number;
+  paired_sample_count: number;
+  estimated_latency_ms: number;
+  affine_r2: number;
+  affine_rms_px: number;
+  max_deviation_px: number;
+  target_pull_score: number;
+  lateral_pull_score: number;
+  synthetic_mouse_ratio: number;
+  hit_window_synthetic_ratio: number;
+  distinct_pointer_handles: number;
+  intermittent_synthetic: boolean;
+  has_trace: boolean;
+  created_at: string | null;
+}
+
+export interface AnticheatRawHidTraceResponse extends AnticheatRawHidScoreSummary {
+  user_id: number;
+  trace: {
+    version: number;
+    has_correlation: boolean;
+    intermittent_synthetic: boolean;
+    point_count: number;
+    hit_count: number;
+    points: Array<[number, number, number, number, number]>;
+    hits: Array<[number, number, number]>;
+  } | null;
+}
+
+export interface AnticheatPeerUser {
+  id: number;
+  username: string;
+  country_code?: string | null;
+  is_restricted: boolean;
+}
+
+export interface AnticheatProfileRow {
+  user_id: number;
+  username: string;
+  country_code: string | null;
+  is_restricted: boolean;
+  platform: string | null;
+  tablet_model: string | null;
+  tablet_area: string | null;
+  display_hz: number | null;
+  audio_offset_ms: number | null;
+  active_driver?: string | null;
+  otd_output_mode?: string | null;
+  otd_daemon_hash?: string | null;
+  otd_version?: string | null;
+  otd_settings_source?: string | null;
+  otd_filters: string[];
+  otd_filter_details?: AnticheatOtdFilterDetail[];
+  otd_plugins: AnticheatOtdPlugin[];
+  detected_drivers?: AnticheatDetectedDriver[];
+  hid_devices?: AnticheatHidDevice[];
+  watch_raw_hid?: boolean;
+  integrity_signals: string[];
+  authguard_verified: boolean;
+  authguard_signals: number;
+  authguard_trap_flags: number;
+  authguard_hook_classes: number[];
+  authguard_hw_slots: Record<string, string>;
+  hw_evasion_score: number;
+  hw_evasion_verdict: string;
+  correlated_user_ids: number[];
+  banned_peer_ids: number[];
+  correlated_users?: AnticheatPeerUser[];
+  banned_peers?: AnticheatPeerUser[];
+  risk_level: 'clean' | 'review' | 'suspicious' | 'critical' | string;
+  risk_tags: string[];
+  review_status: 'open' | 'reviewed' | 'watching' | string;
+  review_note: string | null;
+  reviewed_by: number | null;
+  reviewed_at: string | null;
+  last_seen_at: string | null;
+}
+
+export interface OtdCatalogItem {
+  id: number;
+  plugin_key: string;
+  display_name: string;
+  sha256_prefix: string | null;
+  status: 'approved' | 'unknown' | 'suspicious' | 'banned';
+  is_official_otd?: boolean;
+  hash_mismatch?: boolean;
+  has_sample?: boolean;
+  sample_threat_level?: string | null;
+  capability_flags?: string[];
+  dissect_summary?: string | null;
+  notes: string | null;
+  user_count: number;
+  updated_at: string | null;
+}
+
+export interface OtdDissectedSample {
+  sha256_prefix: string;
+  sha256_full: string;
+  file_name: string;
+  file_size: number;
+  machine: string | null;
+  uploaded_by_user_id: number | null;
+  is_managed_dotnet: boolean;
+  assembly_name: string | null;
+  assembly_version: string | null;
+  threat_level: 'clean' | 'review' | 'suspicious' | 'critical' | string;
+  pipeline_positions: string[];
+  plugin_classes: Array<{
+    full_name: string;
+    base_type: string | null;
+    plugin_name: string | null;
+    methods: string[];
+    properties: string[];
+  }>;
+  capability_flags: string[];
+  suspicious_imports: string[];
+  referenced_types: string[];
+  user_strings: string[];
+  summary: string | null;
+  decompiled_csharp: string | null;
+  has_binary: boolean;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface AnticheatUserDossier {
+  user: AnticheatPeerUser;
+  profile: AnticheatProfileRow | null;
+  hardware: {
+    hwids: string[];
+    hwid_v2s: string[];
+    device_tokens: string[];
+  };
+  recent_analyses: Array<{
+    score_id: number;
+    verdict: string;
+    confidence: number;
+    trust_factor_applied: number;
+    detectors_fired: string[];
+    reasons: Array<Record<string, unknown>>;
+    replay_was_available: boolean;
+    analyzed_at: string | null;
+  }>;
+  recent_raw_hid_scores?: AnticheatRawHidScoreSummary[];
+  recent_alerts: Array<{
+    id: number;
+    kind: string;
+    severity: string;
+    score_id: number | null;
+    title: string;
+    body: string;
+    created_at: string | null;
+    resolved_at: string | null;
+  }>;
 }
