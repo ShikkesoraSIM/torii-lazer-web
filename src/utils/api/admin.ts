@@ -984,7 +984,21 @@ export const adminAPI = {
     const response = await api.post('/api/private/admin/anticheat/backfill-profiles', null, {
       params: { limit },
     });
-    return response.data as { backfilled: number };
+    return response.data as {
+      backfilled: number;
+      users_with_missing_replays?: number;
+      total_missing_replays?: number;
+    };
+  },
+
+  backfillAnticheatNoReplays: async (days = 30) => {
+    const response = await api.post('/api/private/admin/anticheat/backfill-no-replays', null, {
+      params: { days },
+    });
+    return response.data as {
+      users_with_missing_replays: number;
+      total_missing_replays: number;
+    };
   },
 
   // ─── Username change requests ──────────────────────────────────────
@@ -1522,6 +1536,29 @@ export interface AdminTelemetryServer {
   recent_errors: Array<Record<string, unknown>>;
 }
 
+export interface AnticheatTopNoReplayUser {
+  user_id: number;
+  username: string;
+  no_replay_count: number;
+  local_missing_replay_count: number;
+  recovered_replay_count: number;
+  risk_level: string;
+}
+
+export interface AnticheatNoReplayDetail {
+  score_id: number;
+  beatmap_id: number | null;
+  gamemode: string;
+  total_score: number;
+  max_combo: number;
+  accuracy: number;
+  mods: string[];
+  ended_at: string | null;
+  local_missing: boolean;
+  local_reason?: string | null;
+  local_checks?: number;
+}
+
 export interface AnticheatOverview {
   total_profiles: number;
   open_triage: number;
@@ -1535,6 +1572,9 @@ export interface AnticheatOverview {
   otd_users: number;
   otd_flagged: number;
   multi_account_flagged: number;
+  no_replay_flagged?: number;
+  local_missing_flagged?: number;
+  top_no_replay_users?: AnticheatTopNoReplayUser[];
   authguard_verified: number;
   watching_raw_hid?: number;
   raw_hid_scores?: number;
@@ -1663,6 +1703,10 @@ export interface AnticheatProfileRow {
   banned_peer_ids: number[];
   correlated_users?: AnticheatPeerUser[];
   banned_peers?: AnticheatPeerUser[];
+  no_replay_count?: number;
+  recovered_replay_count?: number;
+  local_missing_replay_count?: number;
+  no_replay_details?: AnticheatNoReplayDetail[];
   risk_level: 'clean' | 'review' | 'suspicious' | 'critical' | string;
   risk_tags: string[];
   review_status: 'open' | 'reviewed' | 'watching' | string;

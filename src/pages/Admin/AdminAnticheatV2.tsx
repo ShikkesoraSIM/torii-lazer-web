@@ -82,6 +82,10 @@ const riskTagLabel = (tag: string): string => {
       return 'HW REVIEW';
     case 'multi_account':
       return 'MULTI-ACC';
+    case 'local_replay_missing':
+      return 'MISSING LOCAL REPLAY';
+    case 'no_replay_spam':
+      return 'NO REPLAY SPAM';
     default:
       return tag.toUpperCase();
   }
@@ -160,54 +164,121 @@ export const AdminAnticheatTriageTab: React.FC<{ onOpenDossier: (userId: number)
   return (
     <div className="space-y-4">
       {overview && (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div className="bg-card border border-card rounded-xl p-3">
-            <div className="text-xs text-gray-500 dark:text-gray-400">Open Triage</div>
-            <div className="text-2xl font-bold text-red-500">{overview.open_triage}</div>
-            <div className="text-[11px] text-gray-500">
-              {overview.by_risk.critical} crit / {overview.by_risk.suspicious} susp
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+            <div className="bg-card border border-card rounded-xl p-3">
+              <div className="text-xs text-gray-500 dark:text-gray-400">Open Triage</div>
+              <div className="text-2xl font-bold text-red-500">{overview.open_triage}</div>
+              <div className="text-[11px] text-gray-500">
+                {overview.by_risk.critical} crit / {overview.by_risk.suspicious} susp
+              </div>
             </div>
-          </div>
-          <div className="bg-card border border-card rounded-xl p-3">
-            <div className="text-xs text-gray-500 dark:text-gray-400">Client Integrity</div>
-            <div className="text-2xl font-bold text-amber-500">{overview.integrity_flagged}</div>
-            <div className="text-[11px] text-gray-500">
-              {overview.authguard_verified} attested
+            <div className="bg-card border border-card rounded-xl p-3">
+              <div className="text-xs text-gray-500 dark:text-gray-400">Client Integrity</div>
+              <div className="text-2xl font-bold text-amber-500">{overview.integrity_flagged}</div>
+              <div className="text-[11px] text-gray-500">
+                {overview.authguard_verified} attested
+              </div>
             </div>
-          </div>
-          <div className="bg-card border border-card rounded-xl p-3">
-            <div className="text-xs text-gray-500 dark:text-gray-400">OTD &amp; Peripherals</div>
-            <div className="text-2xl font-bold text-sky-500">{overview.otd_users}</div>
-            <div className="text-[11px] text-gray-500">
-              {overview.otd_flagged} flagged | {overview.raw_hid_scores ?? 0} HID traces
+            <div className="bg-card border border-card rounded-xl p-3">
+              <div className="text-xs text-gray-500 dark:text-gray-400">OTD &amp; Peripherals</div>
+              <div className="text-2xl font-bold text-sky-500">{overview.otd_users}</div>
+              <div className="text-[11px] text-gray-500">
+                {overview.otd_flagged} flagged | {overview.raw_hid_scores ?? 0} HID traces
+              </div>
             </div>
-          </div>
-          <div className="bg-card border border-card rounded-xl p-3">
-            <div className="text-xs text-gray-500 dark:text-gray-400">Multi-Account</div>
-            <div className="text-2xl font-bold text-purple-500">{overview.multi_account_flagged}</div>
-            <div className="text-[11px] text-gray-500">{overview.open_alerts} open alerts</div>
-          </div>
-          <div className="bg-card border border-card rounded-xl p-3">
-            <div className="text-xs text-gray-500 dark:text-gray-400">Replay Verdicts</div>
-            <div className="text-2xl font-bold text-rose-500">{overview.replay_critical}</div>
-            <div className="text-[11px] text-gray-500">
-              {overview.replay_suspicious} suspicious
-            </div>
-          </div>
-          <div className="bg-card border border-card rounded-xl p-3">
-            <div className="text-xs text-gray-500 dark:text-gray-400">Tracked Profiles</div>
-            <div className="text-2xl font-bold text-gray-900 dark:text-white">
-              {overview.total_profiles}
+            <div className="bg-card border border-card rounded-xl p-3">
+              <div className="text-xs text-gray-500 dark:text-gray-400">Multi-Account</div>
+              <div className="text-2xl font-bold text-purple-500">{overview.multi_account_flagged}</div>
+              <div className="text-[11px] text-gray-500">{overview.open_alerts} open alerts</div>
             </div>
             <button
               type="button"
-              onClick={handleBackfill}
-              disabled={backfilling}
-              className="mt-1 text-[11px] text-torii hover:underline disabled:opacity-50"
+              onClick={() => {
+                setCategory('no_replay');
+                setRisk('all');
+                setReviewStatus('all');
+              }}
+              className="bg-card border border-card hover:border-amber-500/50 rounded-xl p-3 text-left transition-colors"
             >
-              {backfilling ? 'Syncing...' : 'Sync from Redis'}
+              <div className="text-xs text-gray-500 dark:text-gray-400">Missing Replays</div>
+              <div className="text-2xl font-bold text-orange-500">
+                {overview.no_replay_flagged ?? 0}
+              </div>
+              <div className="text-[11px] text-gray-500">
+                {overview.local_missing_flagged ?? 0} missing on PC
+              </div>
             </button>
+            <div className="bg-card border border-card rounded-xl p-3">
+              <div className="text-xs text-gray-500 dark:text-gray-400">Replay Verdicts</div>
+              <div className="text-2xl font-bold text-rose-500">{overview.replay_critical}</div>
+              <div className="text-[11px] text-gray-500">
+                {overview.replay_suspicious} suspicious
+              </div>
+            </div>
+            <div className="bg-card border border-card rounded-xl p-3">
+              <div className="text-xs text-gray-500 dark:text-gray-400">Tracked Profiles</div>
+              <div className="text-2xl font-bold text-gray-900 dark:text-white">
+                {overview.total_profiles}
+              </div>
+              <button
+                type="button"
+                onClick={handleBackfill}
+                disabled={backfilling}
+                className="mt-1 text-[11px] text-torii hover:underline disabled:opacity-50"
+              >
+                {backfilling ? 'Syncing...' : 'Sync from Redis'}
+              </button>
+            </div>
           </div>
+
+          {overview.top_no_replay_users && overview.top_no_replay_users.length > 0 && (
+            <div className="bg-card border border-card rounded-xl p-3 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-gray-900 dark:text-white">
+                  Top Players With Unsubmitted Replays (30d)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCategory('no_replay');
+                    setRisk('all');
+                    setReviewStatus('all');
+                  }}
+                  className="text-[11px] text-torii hover:underline"
+                >
+                  Filter queue by missing replays
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {overview.top_no_replay_users.map((u) => (
+                  <button
+                    key={u.user_id}
+                    type="button"
+                    onClick={() => onOpenDossier(u.user_id)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] flex items-center gap-1.5 transition-colors ${
+                      u.local_missing_replay_count > 0
+                        ? 'bg-red-500/15 text-red-500 border border-red-500/35 hover:bg-red-500/25'
+                        : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25'
+                    }`}
+                  >
+                    <span className="font-semibold">{u.username}</span>
+                    <span className="font-mono opacity-80">({u.no_replay_count} missing)</span>
+                    {u.local_missing_replay_count > 0 && (
+                      <span className="px-1.5 py-0.2 rounded bg-red-600 text-white text-[9px] font-bold">
+                        NOT ON PC: {u.local_missing_replay_count}
+                      </span>
+                    )}
+                    {u.recovered_replay_count > 0 && (
+                      <span className="text-emerald-500 font-mono text-[10px]">
+                        +{u.recovered_replay_count} synced
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -223,6 +294,7 @@ export const AdminAnticheatTriageTab: React.FC<{ onOpenDossier: (userId: number)
               <option value="integrity">Client integrity / hooks</option>
               <option value="otd">OTD, drivers &amp; Raw HID</option>
               <option value="multi_account">Multi-account / HWID</option>
+              <option value="no_replay">Unsubmitted / missing local replays</option>
             </select>
 
             <select
@@ -325,11 +397,25 @@ export const AdminAnticheatTriageTab: React.FC<{ onOpenDossier: (userId: number)
                         {row.risk_tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-1.5 py-0.5 rounded bg-gray-500/15 text-[10px] font-medium text-gray-700 dark:text-gray-200"
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
+                              tag === 'local_replay_missing' || tag === 'otd_banned'
+                                ? 'bg-red-500/15 text-red-500 border border-red-500/35 font-semibold'
+                                : 'bg-gray-500/15 text-gray-700 dark:text-gray-200'
+                            }`}
                           >
                             {riskTagLabel(tag)}
                           </span>
                         ))}
+                        {(row.local_missing_replay_count ?? 0) > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold font-mono">
+                            NOT ON PC: {row.local_missing_replay_count}
+                          </span>
+                        )}
+                        {(row.no_replay_count ?? 0) > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-mono">
+                            No Replay: {row.no_replay_count}
+                          </span>
+                        )}
                       </div>
                     </td>
                     <td className="py-2.5 pr-3 max-w-[240px]">
@@ -2284,6 +2370,83 @@ export const AdminAnticheatDossierModal: React.FC<{
                 </div>
               )}
             </div>
+
+            {/* Unsubmitted & Missing Local Replays */}
+            {((dossier.profile?.no_replay_count ?? 0) > 0 ||
+              (dossier.profile?.local_missing_replay_count ?? 0) > 0 ||
+              (dossier.profile?.recovered_replay_count ?? 0) > 0 ||
+              (dossier.profile?.no_replay_details?.length ?? 0) > 0) && (
+              <div className="rounded-xl border border-card p-3 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-semibold text-gray-900 dark:text-white">
+                    Unsubmitted &amp; Local Replay Recovery Audit
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                    <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-500">
+                      Pending No-Replay: {dossier.profile?.no_replay_count ?? 0}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded ${
+                        (dossier.profile?.local_missing_replay_count ?? 0) > 0
+                          ? 'bg-red-500/20 text-red-400 border border-red-500/40 font-bold'
+                          : 'bg-gray-500/15 text-gray-500'
+                      }`}
+                    >
+                      Missing On Player PC: {dossier.profile?.local_missing_replay_count ?? 0}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500">
+                      Auto-Recovered: {dossier.profile?.recovered_replay_count ?? 0}
+                    </span>
+                  </div>
+                </div>
+
+                {(dossier.profile?.no_replay_details?.length ?? 0) > 0 && (
+                  <div className="overflow-x-auto max-h-48 overflow-y-auto">
+                    <table className="w-full text-left text-[11px]">
+                      <thead>
+                        <tr className="border-b border-card text-gray-500">
+                          <th className="py-1 pr-2">Score</th>
+                          <th className="py-1 pr-2">Beatmap</th>
+                          <th className="py-1 pr-2">Mode / Mods</th>
+                          <th className="py-1 pr-2">Acc / Combo</th>
+                          <th className="py-1 pr-2">Local PC Check</th>
+                          <th className="py-1 text-right">Ended</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-200/40 dark:divide-gray-700/40">
+                        {(dossier.profile?.no_replay_details || []).map((nr) => (
+                          <tr key={nr.score_id}>
+                            <td className="py-1 pr-2 font-mono">#{nr.score_id}</td>
+                            <td className="py-1 pr-2 font-mono">
+                              {nr.beatmap_id ? `#${nr.beatmap_id}` : '-'}
+                            </td>
+                            <td className="py-1 pr-2">
+                              {nr.gamemode}{' '}
+                              {nr.mods && nr.mods.length > 0 ? `+${nr.mods.join('')}` : 'NM'}
+                            </td>
+                            <td className="py-1 pr-2 font-mono">
+                              {(nr.accuracy * 100).toFixed(2)}% ({nr.max_combo}x)
+                            </td>
+                            <td className="py-1 pr-2">
+                              {nr.local_missing ? (
+                                <span className="px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold">
+                                  NOT ON PC ({nr.local_reason || 'missing'})
+                                </span>
+                              ) : (
+                                <span className="text-amber-500">Awaiting client sync</span>
+                              )}
+                            </td>
+                            <td className="py-1 text-right text-gray-400">
+                              {formatDate(nr.ended_at)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Recent Slitwrist Replay Analyses */}
             <div className="rounded-xl border border-card p-3 space-y-2">
